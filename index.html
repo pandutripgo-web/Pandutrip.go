@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pandu Trip — Adventure Guidance | Open Trip Desember 2026</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            night: {
+              950: '#070b14',
+              900: '#0b1120',
+              850: '#111827',
+              800: '#172033',
+              700: '#1e293b'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #070b14;
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .hero-gradient {
+      background: linear-gradient(180deg, rgba(7, 11, 20, 0.50) 0%, rgba(7, 11, 20, 0.78) 55%, #070b14 100%);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-night-950/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#beranda" class="flex items-center gap-2.5 shrink-0">
+        <div class="bg-white/95 rounded-xl px-2.5 py-1 shadow-md shadow-sky-950/40 ring-1 ring-white/20 flex items-center gap-2">
+          <img src="data:image/jpeg;base64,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" alt="Logo Pandu Trip" class="h-7 sm:h-8 w-auto object-contain rounded" />
+          <span class="w-px h-5 bg-slate-300"></span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 78" class="h-7 sm:h-8 w-auto" role="img" aria-label="Logo Pesona Indonesia">
+            <text x="2" y="29" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="400" fill="#58595b" letter-spacing="1.2">pesona</text>
+            <text x="2" y="64" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" fill="#111827" letter-spacing="0.4">indonesia</text>
+            <g transform="translate(148, 3) scale(0.92)">
+              <path d="M36 4 C31 4, 24 8, 22 12 C27 11, 31 12, 33 15 C28 19, 24 27, 25 36 C20 39, 14 43, 10 47 C16 45, 22 43, 27 42 C28 53, 33 67, 42 78 C39 65, 38 50, 41 37 C43 26, 42 15, 38 8 C40 6, 41 4, 36 4 Z" fill="#008fd5"/>
+              <path d="M33 15 C26 14, 19 19, 20 26 C21 31, 25 33, 28 31 C25 29, 25 23, 29 21 C31 20, 33 21, 34 23 Z" fill="#662d91"/>
+              <path d="M27 25 C17 17, 4 21, 2 33 C1 39, 5 42, 8 39 C6 37, 6 31, 11 28 C16 25, 22 27, 26 32 Z" fill="#f58220"/>
+              <path d="M27 43 C21 48, 17 56, 17 64 C21 57, 25 51, 29 47 Z" fill="#f58220"/>
+              <path d="M41 28 C49 16, 67 13, 81 19 C92 24, 96 35, 90 42 C86 46, 80 44, 82 39 C84 36, 87 37, 86 33 C84 26, 74 22, 64 24 C55 26, 47 32, 42 39 Z" fill="#ec008c"/>
+              <path d="M44 37 C54 31, 68 33, 76 41 C82 47, 80 56, 73 57 C69 58, 67 54, 70 52 C73 51, 73 46, 68 43 C61 39, 51 40, 43 45 Z" fill="#8dc63f"/>
+            </g>
+          </svg>
+        </div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-bold tracking-wide text-white leading-tight">PANDU TRIP</p>
+          <p class="text-[11px] text-sky-400 font-medium tracking-wider uppercase">Adventure Guidance</p>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#jadwal" class="hover:text-sky-400 transition-colors">Daftar Tujuan</a>
+        <a href="#meeting-point" class="hover:text-sky-400 transition-colors">Meeting Point</a>
+        <a href="#pendaftaran" class="hover:text-sky-400 transition-colors">Form Daftar</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="https://wa.me/6285692285248?text=Halo%20Admin%20Pandu%20Trip%2C%20saya%20ingin%20tanya%20jadwal%20Open%20Trip%20Desember%202026." target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition-colors">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>WhatsApp</span>
+        </a>
+        <button id="navBookBtn" type="button"
+                class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white shadow-lg shadow-sky-500/25 transition-all cursor-pointer">
+          <i data-lucide="compass" class="w-4 h-4"></i>
+          <span>Daftar Trip</span>
+        </button>
+        <button id="mobileMenuBtn" type="button" aria-label="Buka menu"
+                class="md:hidden p-2 rounded-xl bg-slate-800/80 text-slate-200 hover:bg-slate-700 transition-colors cursor-pointer">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-800 bg-night-900 px-4 py-3 space-y-2">
+      <a href="#jadwal" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">Daftar Tujuan &amp; Harga</a>
+      <a href="#meeting-point" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">Meeting Point</a>
+      <a href="#pendaftaran" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">Formulir Pendaftaran</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="beranda" class="relative overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none">
+      <img src="data:image/jpeg;base64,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"
+           alt="Pegunungan Indonesia saat senja"
+           class="w-full h-full object-cover object-center scale-105 opacity-70" />
+      <div class="hero-gradient absolute inset-0"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-20 sm:pb-24">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-semibold tracking-wide mb-5">
+          <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
+          <span>SCHEDULE OPEN TRIP • DESEMBER 2026</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12] mb-5">
+          Jelajahi Puncak &amp; Alam Nusantara Bersama <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-orange-400">Pandu Trip</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-2xl">
+          Tersedia <strong class="text-sky-300">2 Day 1 Night (13 Destinasi)</strong> dan <strong class="text-orange-300">One Day Trip (20 Destinasi)</strong>. Pilih tujuan langsung dari daftar lalu daftar praktis lewat <strong class="text-sky-300">Form Online</strong> atau <strong class="text-emerald-300">WhatsApp</strong>!
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3.5">
+          <a href="#pendaftaran"
+             class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white shadow-xl shadow-sky-500/25 transition-all">
+            <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+            <span>Daftar Form Online</span>
+          </a>
+          <a href="https://wa.me/6285692285248?text=Halo%20Pandu%20Trip%2C%20saya%20mau%20booking%20Open%20Trip%20Desember%202026." target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold bg-emerald-600/90 hover:bg-emerald-500 text-white shadow-xl shadow-emerald-950/50 transition-all">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Book via WhatsApp (0856-9228-5248)</span>
+          </a>
+          <a href="#jadwal"
+             class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 border border-slate-700 transition-all">
+            <span>Lihat 33 Destinasi</span>
+            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl">
+          <div class="glass-card rounded-2xl p-3.5">
+            <p class="text-xl sm:text-2xl font-extrabold text-sky-400">13</p>
+            <p class="text-xs text-slate-400">Paket 2 Day 1 Night</p>
+          </div>
+          <div class="glass-card rounded-2xl p-3.5">
+            <p class="text-xl sm:text-2xl font-extrabold text-orange-400">20</p>
+            <p class="text-xs text-slate-400">Paket One Day Trip</p>
+          </div>
+          <div class="glass-card rounded-2xl p-3.5">
+            <p class="text-xl sm:text-2xl font-extrabold text-white">Rp 200rb</p>
+            <p class="text-xs text-slate-400">Mulai per Pax</p>
+          </div>
+          <div class="glass-card rounded-2xl p-3.5">
+            <p class="text-xl sm:text-2xl font-extrabold text-emerald-400">12</p>
+            <p class="text-xs text-slate-400">Titik Meeting Point</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schedule Section (Strictly Separated: 2 Day 1 Night vs One Day Trip) -->
+  <section id="jadwal" class="py-12 sm:py-18 border-t border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Schedule List Open Trip • Desember 2026</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Daftar Tujuan, Tanggal &amp; Harga</h2>
+          <p class="text-sm text-slate-400 mt-1.5">Paket <strong class="text-sky-300">2 Day 1 Night</strong> dan <strong class="text-orange-300">One Day Trip</strong> dipisah jelas sesuai jadwal resmi.</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label for="tripSort" class="text-xs text-slate-400 shrink-0">Urutkan:</label>
+          <select id="tripSort"
+                  class="px-3.5 py-2.5 rounded-xl bg-night-850 border border-slate-700/80 text-sm text-slate-200 focus:outline-none focus:border-sky-500">
+            <option value="default">Default (Sesuai Poster)</option>
+            <option value="price-asc">Harga: Termurah</option>
+            <option value="price-desc">Harga: Termahal</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Duration Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-8 p-3.5 rounded-2xl glass-card">
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter Durasi">
+          <button type="button" data-dur="all" class="dur-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sky-500 text-white transition-all cursor-pointer">
+            Semua (33)
+          </button>
+          <button type="button" data-dur="2D1N" class="dur-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/80 text-slate-300 hover:bg-slate-700 transition-all cursor-pointer">
+            2 Day 1 Night (13)
+          </button>
+          <button type="button" data-dur="ODT" class="dur-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800/80 text-slate-300 hover:bg-slate-700 transition-all cursor-pointer">
+            One Day Trip (20)
+          </button>
+        </div>
+        <p id="resultSummary" class="text-xs sm:text-sm text-slate-400">Menampilkan 33 paket trip Desember 2026</p>
+      </div>
+
+      <!-- Trips Container (Separated Sections) -->
+      <div id="tripsContainer" class="space-y-12"></div>
+    </div>
+  </section>
+
+  <!-- Meeting Points Section -->
+  <section id="meeting-point" class="py-12 sm:py-16 border-t border-slate-800/70 bg-night-900/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-7">
+        <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Titik Kumpul Resmi</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">12 Meeting Point Keberangkatan</h2>
+        <p class="text-sm text-slate-400 mt-1">Ketuk salah satu lokasi di bawah untuk langsung memilihnya di formulir pendaftaran.</p>
+      </div>
+
+      <div id="mpGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </div>
+  </section>
+
+  <!-- Dual Registration Section ("Pendaftaran Both") -->
+  <section id="pendaftaran" class="py-14 sm:py-20 border-t border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Info & WhatsApp Direct Card -->
+        <div class="lg:col-span-5 space-y-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-orange-400">Pendaftaran Fleksibel</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Daftar Online atau WhatsApp</h2>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+              Pilih tujuan dari daftar, tentukan tanggal di kalender, transfer pembayaran ke rekening BCA resmi, lalu unggah bukti transaksi atau langsung konfirmasi via WhatsApp.
+            </p>
+          </div>
+
+          <!-- Bank BCA Official Card -->
+          <div class="glass-card rounded-2xl p-5 border-l-4 border-l-sky-500 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 text-xs font-extrabold tracking-wide">TRANSFER BANK BCA</span>
+              <button type="button" id="copyRekBtn"
+                      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-sky-300 transition-colors cursor-pointer">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Salin No. Rek</span>
+              </button>
+            </div>
+            <div>
+              <p class="text-2xl font-extrabold text-white tracking-wider font-mono">7485340068</p>
+              <p class="text-sm text-slate-300 mt-0.5">a/n <strong class="text-white">Rahmat Hidayat</strong></p>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 border-l-4 border-l-emerald-500 space-y-4">
+            <div class="flex items-start gap-3.5">
+              <div class="p-2.5 rounded-xl bg-emerald-500/15 text-emerald-400 shrink-0">
+                <i data-lucide="message-circle" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-white">Pendaftaran Cepat via WhatsApp</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Admin Pandu Trip siap membantu cek sisa kuota &amp; konfirmasi seat.</p>
+                <p class="text-lg font-extrabold text-emerald-400 mt-2">0856-9228-5248</p>
+              </div>
+            </div>
+            <a id="directWaBtn" href="https://wa.me/6285692285248?text=Halo%20Admin%20Pandu%20Trip%2C%20saya%20ingin%20mendaftar%20Open%20Trip%20Desember%202026." target="_blank" rel="noopener noreferrer"
+               class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition-colors">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Chat WhatsApp Sekarang</span>
+            </a>
+          </div>
+
+          <!-- Booking History in Session -->
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                <i data-lucide="ticket" class="w-4 h-4 text-sky-400"></i>
+                <span>Riwayat Pendaftaran Anda</span>
+              </h3>
+              <span id="bookingCountBadge" class="px-2 py-0.5 rounded-full text-xs font-semibold bg-sky-500/20 text-sky-300">0</span>
+            </div>
+            <div id="bookingHistoryList" class="space-y-2.5 text-xs text-slate-400">
+              <p class="italic text-slate-500">Belum ada pendaftaran di sesi ini. Pilih tujuan di formulir untuk mendaftar.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Online Registration Form -->
+        <div class="lg:col-span-7">
+          <form id="bookingForm" class="glass-card rounded-2xl p-6 sm:p-8 space-y-5 shadow-2xl shadow-black/40">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+              <div>
+                <h3 class="text-xl font-bold text-white">Formulir Pendaftaran Online</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Trip By PANDUANARAH • Open Trip Desember 2026</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 text-xs font-semibold border border-sky-500/30">Booking Seat</span>
+            </div>
+
+            <!-- Direct Full Clickable Destination List inside Form (Separated 2D1N & One Day) -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="block text-xs font-semibold text-slate-300">Pilih Tujuan Trip (Klik Langsung dari Daftar) *</label>
+                <span class="text-[11px] text-sky-400 font-medium">33 Destinasi</span>
+              </div>
+              <div id="formTripList" class="space-y-3 max-h-72 overflow-y-auto pr-1 rounded-xl border border-slate-800 bg-night-950/70 p-3"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="formDate" class="block text-xs font-semibold text-slate-300 mb-1.5">Tanggal Keberangkatan (Kalender) *</label>
+                <input id="formDate" type="date" value="2026-12-19" required
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-night-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-500" />
+                <p id="formDateHint" class="text-[11px] text-slate-400 mt-1"></p>
+              </div>
+
+              <div>
+                <label for="formPax" class="block text-xs font-semibold text-slate-300 mb-1.5">Jumlah Peserta (Pax) *</label>
+                <div class="flex items-center gap-2">
+                  <button type="button" id="paxMinus" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold cursor-pointer">-</button>
+                  <input id="formPax" type="number" min="1" max="30" value="1" required
+                         class="w-full text-center px-3 py-2.5 rounded-xl bg-night-950 border border-slate-700 text-sm font-bold text-white focus:outline-none focus:border-sky-500" />
+                  <button type="button" id="paxPlus" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold cursor-pointer">+</button>
+                </div>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="formMeetingPoint" class="block text-xs font-semibold text-slate-300 mb-1.5">Meeting Point *</label>
+                <select id="formMeetingPoint" required
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-night-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-500">
+                </select>
+              </div>
+
+              <div>
+                <label for="formName" class="block text-xs font-semibold text-slate-300 mb-1.5">Nama Lengkap *</label>
+                <input id="formName" type="text" required placeholder="Contoh: Andi Pratama"
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-night-950 border border-slate-700 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-500" />
+              </div>
+
+              <div>
+                <label for="formWa" class="block text-xs font-semibold text-slate-300 mb-1.5">Nomor WhatsApp Aktif *</label>
+                <input id="formWa" type="tel" required placeholder="Contoh: 081234567890"
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-night-950 border border-slate-700 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-500" />
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="formEmail" class="block text-xs font-semibold text-slate-300 mb-1.5">Email (Opsional)</label>
+                <input id="formEmail" type="email" placeholder="nama@email.com"
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-night-950 border border-slate-700 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-500" />
+              </div>
+
+              <!-- Upload Bukti Transaksi -->
+              <div class="sm:col-span-2">
+                <label for="formProof" class="block text-xs font-semibold text-slate-300 mb-1.5">Upload File Bukti Transaksi / Transfer (BCA 7485340068 a/n Rahmat Hidayat)</label>
+                <div class="rounded-xl border border-dashed border-slate-700 bg-night-950/70 p-3.5 space-y-2">
+                  <input id="formProof" type="file" accept="image/*,.pdf"
+                         class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-sky-500/20 file:text-sky-300 hover:file:bg-sky-500/30 cursor-pointer" />
+                  <div id="proofPreviewBox" class="hidden flex items-center gap-3 pt-1">
+                    <img id="proofPreviewImg" src="" alt="Preview Bukti Transaksi" class="hidden h-14 w-14 object-cover rounded-lg border border-slate-700" />
+                    <div class="min-w-0 flex-1">
+                      <p id="proofFileName" class="text-xs font-semibold text-emerald-400 truncate"></p>
+                      <p class="text-[11px] text-slate-400">Bukti siap dilampirkan saat konfirmasi WhatsApp.</p>
+                    </div>
+                    <button type="button" id="clearProofBtn" class="text-xs text-rose-400 hover:text-rose-300 font-semibold cursor-pointer">Hapus</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="formNote" class="block text-xs font-semibold text-slate-300 mb-1.5">Catatan Tambahan (Opsional)</label>
+                <textarea id="formNote" rows="2" placeholder="Misal: butuh sewa tenda/carrier atau info alergi makanan..."
+                          class="w-full px-3.5 py-2 rounded-xl bg-night-950 border border-slate-700 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-500"></textarea>
+              </div>
+            </div>
+
+            <!-- Live Price Summary -->
+            <div class="rounded-2xl bg-night-950/90 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="text-xs text-slate-400">Estimasi Total Biaya (<span id="summaryPaxLabel">1</span> pax)</p>
+                <p id="summaryTotal" class="text-2xl font-extrabold text-sky-400 mt-0.5">Rp 0</p>
+                <p id="summaryPriceNote" class="text-[11px] text-slate-500 mt-0.5"></p>
+              </div>
+              <div class="flex flex-wrap gap-2.5">
+                <button type="button" id="formSendWaBtn"
+                        class="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 text-xs sm:text-sm font-bold transition-colors cursor-pointer">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  <span>Kirim via WA</span>
+                </button>
+                <button type="submit"
+                        class="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-sky-500/25 transition-all cursor-pointer">
+                  <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                  <span>Daftar Sekarang</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-night-950 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="flex items-center gap-3.5">
+          <div class="bg-white/95 rounded-xl px-3 py-1.5 shadow-md flex items-center gap-2.5">
+            <img src="data:image/jpeg;base64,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" alt="Logo Pandu Trip" class="h-8 w-auto object-contain rounded" />
+            <span class="w-px h-6 bg-slate-300"></span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 78" class="h-7 w-auto" role="img" aria-label="Logo Pesona Indonesia">
+              <text x="2" y="29" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="400" fill="#58595b" letter-spacing="1.2">pesona</text>
+              <text x="2" y="64" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" fill="#111827" letter-spacing="0.4">indonesia</text>
+              <g transform="translate(148, 3) scale(0.92)">
+                <path d="M36 4 C31 4, 24 8, 22 12 C27 11, 31 12, 33 15 C28 19, 24 27, 25 36 C20 39, 14 43, 10 47 C16 45, 22 43, 27 42 C28 53, 33 67, 42 78 C39 65, 38 50, 41 37 C43 26, 42 15, 38 8 C40 6, 41 4, 36 4 Z" fill="#008fd5"/>
+                <path d="M33 15 C26 14, 19 19, 20 26 C21 31, 25 33, 28 31 C25 29, 25 23, 29 21 C31 20, 33 21, 34 23 Z" fill="#662d91"/>
+                <path d="M27 25 C17 17, 4 21, 2 33 C1 39, 5 42, 8 39 C6 37, 6 31, 11 28 C16 25, 22 27, 26 32 Z" fill="#f58220"/>
+                <path d="M27 43 C21 48, 17 56, 17 64 C21 57, 25 51, 29 47 Z" fill="#f58220"/>
+                <path d="M41 28 C49 16, 67 13, 81 19 C92 24, 96 35, 90 42 C86 46, 80 44, 82 39 C84 36, 87 37, 86 33 C84 26, 74 22, 64 24 C55 26, 47 32, 42 39 Z" fill="#ec008c"/>
+                <path d="M44 37 C54 31, 68 33, 76 41 C82 47, 80 56, 73 57 C69 58, 67 54, 70 52 C73 51, 73 46, 68 43 C61 39, 51 40, 43 45 Z" fill="#8dc63f"/>
+              </g>
+            </svg>
+          </div>
+          <div>
+            <p class="text-base font-bold text-white">PANDU TRIP — Adventure Guidance</p>
+            <p class="text-xs text-slate-400">Trip By <strong class="text-slate-200">PANDUANARAH</strong> • BCA 7485340068 a/n Rahmat Hidayat</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="https://wa.me/6285692285248" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 text-xs font-medium text-slate-300 hover:text-emerald-300 transition-colors">
+            <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <span>0856-9228-5248</span>
+          </a>
+          <a href="https://instagram.com/pandutrip.id" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-pink-500/50 text-xs font-medium text-slate-300 hover:text-pink-300 transition-colors">
+            <i data-lucide="instagram" class="w-3.5 h-3.5 text-pink-400"></i>
+            <span>@pandutrip.id</span>
+          </a>
+          <a href="https://tiktok.com/@pandutrip" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-sky-500/50 text-xs font-medium text-slate-300 hover:text-sky-300 transition-colors">
+            <i data-lucide="music-2" class="w-3.5 h-3.5 text-sky-400"></i>
+            <span>@pandutrip</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-900 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-500">
+        <p>© 2026 Pandu Trip (PANDUANARAH). Bangga Berwisata di Indonesia.</p>
+        <p>Booking Sekarang, Kuota Terbatas!</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Booking Confirmation Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-2xl bg-night-850 border border-slate-700 p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="p-2.5 rounded-xl bg-emerald-500/20 text-emerald-400">
+            <i data-lucide="check-circle" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-white">Pendaftaran Tercatat!</h3>
+            <p id="modalBookingId" class="text-xs text-sky-400 font-mono"></p>
+          </div>
+        </div>
+        <button id="closeModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="modalDetails" class="rounded-xl bg-night-950 border border-slate-800 p-4 text-sm space-y-2 text-slate-300"></div>
+
+      <div class="rounded-xl bg-sky-500/10 border border-sky-500/30 p-3 text-xs text-sky-200">
+        <p class="font-bold">Rekening Pembayaran Resmi:</p>
+        <p class="mt-0.5">Bank <strong>BCA</strong> • No. Rek <strong>7485340068</strong> • a/n <strong>Rahmat Hidayat</strong></p>
+      </div>
+
+      <p class="text-xs text-slate-400">
+        Lanjutkan kirim konfirmasi (beserta lampiran foto bukti transfer di chat) ke WhatsApp Admin Pandu Trip untuk mengunci seat Anda.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+        <button id="copyBookingBtn" type="button"
+                class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span>Salin Ringkasan</span>
+        </button>
+        <a id="modalWaLink" href="#" target="_blank" rel="noopener noreferrer"
+           class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition-colors">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Konfirmasi ke WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-slate-900 border border-sky-500/40 text-white text-xs sm:text-sm font-medium shadow-2xl flex items-center gap-2.5">
+    <i data-lucide="info" class="w-4 h-4 text-sky-400 shrink-0"></i>
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    (function () {
+      const WA_NUMBER = '6285692285248';
+      const BANK_INFO = 'BCA 7485340068 a/n Rahmat Hidayat';
+
+      const TRIPS = [
+        // One Day Trip (20) — urutan & ejaan persis sesuai daftar
+        { id: 'odt-papandayan', name: 'PAPANDAYAN', via: 'Via Cisurupan', duration: 'ODT', durationLabel: 'One Day Trip', dates: [2, 4, 5, 9, 11, 12, 14, 16, 18, 19, 21, 23, 25, 26], price: 365000, startFrom: false },
+        { id: 'odt-gede', name: 'GUNUNG GEDE', via: 'Via Putri', duration: 'ODT', durationLabel: 'One Day Trip', dates: [19, 26], price: 470000, startFrom: false },
+        { id: 'odt-parang', name: 'GUNUNG PARANG', via: 'Via verata', duration: 'ODT', durationLabel: 'One Day Trip', dates: [19, 26], price: 325000, startFrom: true },
+        { id: 'odt-galunggung', name: 'GALUNGGUNG', via: 'Via Tracking', duration: 'ODT', durationLabel: 'One Day Trip', dates: [19, 26], price: 395000, startFrom: false },
+        { id: 'odt-ciremai', name: 'CIREMAI', via: 'Via Apuy', duration: 'ODT', durationLabel: 'One Day Trip', dates: [12, 19, 26], price: 530000, startFrom: false },
+        { id: 'odt-goaijar', name: 'GOA IJAR', via: 'Caving', duration: 'ODT', durationLabel: 'One Day Trip', dates: [19, 26], price: 620000, startFrom: false },
+        { id: 'odt-tebinghawu', name: 'TEBING HAWU', via: 'Rapeling', duration: 'ODT', durationLabel: 'One Day Trip', dates: [12, 26], price: 580000, startFrom: false },
+        { id: 'odt-pangalengan', name: 'PANGALENGAN', via: 'Rafting', duration: 'ODT', durationLabel: 'One Day Trip', dates: [26], price: 395000, startFrom: false },
+        { id: 'odt-sunanibu', name: 'SUNAN IBU & CURUG CITAMBUR', via: 'One Day Trip', duration: 'ODT', durationLabel: 'One Day Trip', dates: [12, 26], price: 395000, startFrom: false },
+        { id: 'odt-ropejump', name: 'ROPEJUMP', via: 'Rajamandala', duration: 'ODT', durationLabel: 'One Day Trip', dates: [12, 26], price: 575000, startFrom: false },
+        { id: 'odt-pulaupari', name: 'PULAU PARI', via: 'One Day Trip', duration: 'ODT', durationLabel: 'One Day Trip', dates: [14, 20], price: 200000, startFrom: false },
+        { id: 'odt-sawarna', name: 'SAWARNA', via: 'One Day Trip', duration: 'ODT', durationLabel: 'One Day Trip', dates: [26], price: 395000, startFrom: false },
+        { id: 'odt-ciberem', name: 'CURUG CIBEREM', via: 'One Day Trip', duration: 'ODT', durationLabel: 'One Day Trip', dates: [13, 19, 20], price: 320000, startFrom: false },
+        { id: 'odt-slamet', name: 'SLAMET', via: 'Via bambangan guci permadi', duration: 'ODT', durationLabel: 'One Day Trip', dates: [19, 26], price: 525000, startFrom: false },
+        { id: 'odt-prau', name: 'PRAU', via: 'Via patak banteng', duration: 'ODT', durationLabel: 'One Day Trip', dates: [19, 26], price: 525000, startFrom: false },
+        { id: 'odt-cikurai', name: 'CIKURAI', via: 'Via Tapak Gerot', duration: 'ODT', durationLabel: 'One Day Trip', dates: [13, 20, 27], price: 395000, startFrom: false },
+        { id: 'odt-eiger', name: 'EIGER NATURE', via: 'One Day Trip', duration: 'ODT', durationLabel: 'One Day Trip', dates: [13, 20, 22], price: 375000, startFrom: false },
+        { id: 'odt-pangrango', name: 'PANGRANGO', via: 'One Day Trip', duration: 'ODT', durationLabel: 'One Day Trip', dates: [20, 27], price: 450000, startFrom: false },
+        { id: 'odt-ciletuh', name: 'GEOPARK CILETUH', via: 'One Day Trip', duration: 'ODT', durationLabel: 'One Day Trip', dates: [19, 26], price: 350000, startFrom: false },
+        { id: 'odt-ujunggenteng', name: 'UJUNG GENTENG', via: 'One Day Trip', duration: 'ODT', durationLabel: 'One Day Trip', dates: [19, 26], price: 360000, startFrom: false },
+
+        // Two Day Trip (2 Day 1 Night) (13) — urutan & ejaan persis sesuai daftar
+        { id: '2d-batukaras', name: 'BATU KARAS', via: 'PANGANDARAN GREENCANYON', duration: '2D1N', durationLabel: 'Two Day Trip (2 Day 1 Night)', dates: [19, 26], price: 760000, startFrom: false },
+        { id: '2d-lawu', name: 'LAWU', via: 'Via Candi cetho', duration: '2D1N', durationLabel: 'Two Day Trip (2 Day 1 Night)', dates: [18, 25], price: 880000, startFrom: false },
+        { id: '2d-prau', name: 'PRAU', via: 'Via Patak Banteng', duration: '2D1N', durationLabel: 'Two Day Trip (2 Day 1 Night)', dates: [11, 18, 25], price: 720000, startFrom: false },
+        { id: '2d-merbabu-suwanting', name: 'MERBABU', via: 'Via Suwanting', duration: '2D1N', durationLabel: 'Two Day Trip (2 Day 1 Night)', dates: [11, 18, 25], price: 910000, startFrom: false },
+        { id: '2d-merbabu-thekelan', name: 'MERBABU', via: 'Via Thekelan', duration: '2D1N', durationLabel: 'Two Day Trip (2 Day 1 Night)', dates: [11, 18, 25], price: 875000, startFrom: false },
+        { id: '2d-merbabu-selo', name: 'MERBABU', via: 'Via Selo', duration: '2D1N', durationLabel: 'Two Day Trip (2 Day 1 Night)', dates: [11, 18, 25], price: 850000, startFrom: false },
+        { id: '2d-slamet', name: 'SLAMET', via: 'Via Bambangan Permadi Guci', duration: '2D1N', durationLabel: 'Two Day Trip (2 Day 1 Night)', dates: [11, 18, 25], price: 750000, startFrom: false },
+        { id: '2d-sumbing', name: 'SUMBING', via: 'Via Garung Gajah Mungkur', duration: '2D1N', durationLabel: 'Two Day Trip (2 Day 1 Night)', dates: [11, 18, 25], price: 720000, startFrom: false },
+        { id: '2d-sindoro', name: 'SINDORO', via: 'Via Keledung', duration: '2D1N', durationLabel: 'Two Day Trip (2 Day 1 Night)', dates: [11, 18, 25], price: 720000, startFrom: false },
+        { id: '2d-ciremai', name: 'CIREMAI', via: 'Via Apuy', duration: '2D1N', durationLabel: 'Two Day Trip (2 Day 1 Night)', dates: [25], price: 750000, startFrom: false },
+        { id: '2d-pangrango', name: 'PANGRANGO', via: '2 Day 1 Night', duration: '2D1N', durationLabel: 'Two Day Trip (2 Day 1 Night)', dates: [18, 25], price: 675000, startFrom: false },
+        { id: '2d-gede', name: 'GN.GEDE', via: '2 Day 1 Night', duration: '2D1N', durationLabel: 'Two Day Trip (2 Day 1 Night)', dates: [18, 25], price: 760000, startFrom: false },
+        { id: '2d-geopark', name: 'GEOPARK & UJUNG GENTENG', via: '2 Day 1 Night', duration: '2D1N', durationLabel: 'Two Day Trip (2 Day 1 Night)', dates: [19, 26], price: 870000, startFrom: false }
+      ];
+
+      const MEETING_POINTS = [
+        { name: 'Indomaret Foresta BSD', area: 'BSD City / Tangerang' },
+        { name: 'Intermoda Cisauk BSD', area: 'BSD City / Cisauk' },
+        { name: 'Halte Rawabuntu Versailes', area: 'BSD / Serpong' },
+        { name: 'Pasmod BSD', area: 'Pasar Modern BSD' },
+        { name: 'Halte Mall SMS', area: 'Summarecon Serpong' },
+        { name: 'Halte Flavor Alam Sutera', area: 'Alam Sutera' },
+        { name: 'Halte Istana Nelayan', area: 'Tangerang' },
+        { name: 'Halte Kebon Nanas', area: 'Tangerang' },
+        { name: 'Pom Vivo Tangcity', area: 'Tangerang Kota' },
+        { name: 'Titan Center Bintaro', area: 'Bintaro Jaya' },
+        { name: 'Cawang RS UKI', area: 'Jakarta Timur' },
+        { name: 'Rute yang Dilalui', area: 'Penjemputan Sepanjang Rute' }
+      ];
+
+      const state = {
+        duration: 'all',
+        sort: 'default',
+        selectedTripId: TRIPS[0].id,
+        selectedDates: {},
+        proofFileName: '',
+        bookings: []
+      };
+
+      try {
+        const saved = localStorage.getItem('pandu_trip_bookings_v1');
+        if (saved) state.bookings = JSON.parse(saved);
+      } catch (e) {}
+
+      const formatRupiah = (n) => 'Rp ' + Number(n).toLocaleString('id-ID');
+      const formatShortK = (n) => 'Rp ' + (n / 1000).toLocaleString('id-ID') + 'rb';
+      const pad2 = (n) => String(n).padStart(2, '0');
+      const formatIndoDate = (iso) => {
+        if (!iso) return '-';
+        const parts = iso.split('-');
+        if (parts.length !== 3) return iso;
+        const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+        const mIdx = parseInt(parts[1], 10) - 1;
+        return `${parseInt(parts[2], 10)} ${months[mIdx] || parts[1]} ${parts[0]}`;
+      };
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastText').textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+      }
+
+      function buildWaUrl(text) {
+        return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+      }
+
+      const formDate = document.getElementById('formDate');
+      const formPax = document.getElementById('formPax');
+      const formMeetingPoint = document.getElementById('formMeetingPoint');
+
+      function renderFormTripGroup(title, badgeCls, items) {
+        const buttons = items.map(t => {
+          const active = t.id === state.selectedTripId;
+          return `
+            <button type="button" data-pick-trip="${t.id}"
+                    class="pick-trip-item text-left px-3 py-2.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-2 ${
+                      active
+                        ? 'bg-sky-500/20 border-sky-400 text-white shadow-sm'
+                        : 'bg-night-900/80 border-slate-800 text-slate-300 hover:border-slate-600'
+                    }">
+              <div class="min-w-0">
+                <p class="text-xs font-bold truncate">${t.name}</p>
+                <p class="text-[11px] text-slate-400 truncate">${t.via}</p>
+              </div>
+              <span class="text-xs font-extrabold ${active ? 'text-sky-300' : 'text-white'} shrink-0">${t.startFrom ? 'Mulai ' : ''}${formatShortK(t.price)}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div>
+            <p class="text-[11px] font-extrabold uppercase tracking-wider mb-2 px-1 ${badgeCls}">${title} (${items.length})</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${buttons}</div>
+          </div>
+        `;
+      }
+
+      function renderFormTripList() {
+        const box = document.getElementById('formTripList');
+        const list2D = TRIPS.filter(t => t.duration === '2D1N');
+        const listODT = TRIPS.filter(t => t.duration === 'ODT');
+        box.innerHTML =
+          renderFormTripGroup('One Day Trip', 'text-orange-400', listODT) +
+          renderFormTripGroup('Two Day Trip (2 Day 1 Night)', 'text-sky-400', list2D);
+      }
+
+      function initFormOptions() {
+        formMeetingPoint.innerHTML = '';
+        MEETING_POINTS.forEach(mp => {
+          const opt = document.createElement('option');
+          opt.value = mp.name;
+          opt.textContent = `${mp.name} (${mp.area})`;
+          formMeetingPoint.appendChild(opt);
+        });
+        renderFormTripList();
+        syncFormDateFromTrip();
+        updatePriceSummary();
+      }
+
+      function syncFormDateFromTrip(preferredDay) {
+        const trip = TRIPS.find(t => t.id === state.selectedTripId) || TRIPS[0];
+        const day = preferredDay || trip.dates[0];
+        formDate.value = `2026-12-${pad2(day)}`;
+        document.getElementById('formDateHint').textContent = `Jadwal resmi ${trip.durationLabel}: ${trip.dates.join(', ')} Des 2026 (bisa pilih tanggal lain di kalender).`;
+      }
+
+      function updatePriceSummary() {
+        const trip = TRIPS.find(t => t.id === state.selectedTripId) || TRIPS[0];
+        const pax = Math.max(1, parseInt(formPax.value || '1', 10));
+        const total = trip.price * pax;
+        document.getElementById('summaryPaxLabel').textContent = String(pax);
+        document.getElementById('summaryTotal').textContent = (trip.startFrom ? 'Mulai ' : '') + formatRupiah(total);
+        document.getElementById('summaryPriceNote').textContent = `${trip.name} (${trip.durationLabel}) • ${formatRupiah(trip.price)}/pax`;
+      }
+
+      function selectTripForBooking(tripId, chosenDay, shouldScroll) {
+        state.selectedTripId = tripId;
+        renderFormTripList();
+        syncFormDateFromTrip(chosenDay);
+        updatePriceSummary();
+        const trip = TRIPS.find(t => t.id === tripId);
+        if (shouldScroll) {
+          document.getElementById('pendaftaran').scrollIntoView({ behavior: 'smooth' });
+        }
+        showToast(`Paket ${trip.name} (${trip.durationLabel}) dipilih.`);
+      }
+
+      function renderTripCard(trip) {
+        const activeDate = state.selectedDates[trip.id] || trip.dates[0];
+        const durBadge = trip.duration === '2D1N'
+          ? 'bg-sky-500/15 text-sky-300 border-sky-500/30'
+          : 'bg-orange-500/15 text-orange-300 border-orange-500/30';
+
+        const dateButtons = trip.dates.map(d => {
+          const isSel = Number(activeDate) === d;
+          return `<button type="button" data-trip-id="${trip.id}" data-date="${d}"
+                    class="date-chip px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                      isSel
+                        ? 'bg-sky-500 text-white shadow-sm shadow-sky-500/40'
+                        : 'bg-slate-800/90 text-slate-300 hover:bg-slate-700'
+                    }">${d} Des</button>`;
+        }).join('');
+
+        const waText = `Halo Admin Pandu Trip, saya mau daftar Open Trip:%0A- Paket: ${trip.name} (${trip.via})%0A- Durasi: ${trip.durationLabel}%0A- Tanggal: ${activeDate} Desember 2026%0A- Harga: ${formatRupiah(trip.price)}/pax`;
+        const waHref = `https://wa.me/${WA_NUMBER}?text=${waText}`;
+
+        return `
+          <article class="glass-card rounded-2xl p-5 flex flex-col justify-between hover:border-sky-500/40 transition-all duration-200">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${durBadge}">${trip.durationLabel}</span>
+              </div>
+
+              <h3 class="text-lg font-extrabold text-white leading-snug">${trip.name}</h3>
+              <p class="text-xs text-slate-400 mt-0.5 mb-4">${trip.via}</p>
+
+              <div class="mb-4">
+                <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold mb-1.5">Tanggal Keberangkatan (Des 2026)</p>
+                <div class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto no-scrollbar">${dateButtons}</div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800/90">
+              <div class="flex items-baseline justify-between mb-3.5">
+                <span class="text-xs text-slate-400">${trip.startFrom ? 'Start From' : 'Harga Paket'}</span>
+                <div class="text-right">
+                  <span class="text-xl font-extrabold text-white">${formatRupiah(trip.price)}</span>
+                  <span class="text-xs text-slate-400">/pax</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-book-trip="${trip.id}"
+                        class="book-form-btn inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold transition-colors cursor-pointer">
+                  <i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i>
+                  <span>Daftar Form</span>
+                </button>
+                <a href="${waHref}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-300 border border-emerald-500/35 text-xs font-bold transition-colors">
+                  <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function sortList(list) {
+        if (state.sort === 'price-asc') return [...list].sort((a, b) => a.price - b.price);
+        if (state.sort === 'price-desc') return [...list].sort((a, b) => b.price - a.price);
+        return list;
+      }
+
+      function renderTrips() {
+        const container = document.getElementById('tripsContainer');
+        const list2D = sortList(TRIPS.filter(t => t.duration === '2D1N'));
+        const listODT = sortList(TRIPS.filter(t => t.duration === 'ODT'));
+
+        let html = '';
+        let count = 0;
+
+        if (state.duration === 'all' || state.duration === 'ODT') {
+          count += listODT.length;
+          html += `
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4 pb-2 border-b border-orange-500/30">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3 h-3 rounded-full bg-orange-400"></span>
+                  <h3 class="text-xl sm:text-2xl font-extrabold text-white">One Day Trip</h3>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-orange-500/15 text-orange-300 text-xs font-bold">${listODT.length} Destinasi</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                ${listODT.map(renderTripCard).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        if (state.duration === 'all' || state.duration === '2D1N') {
+          count += list2D.length;
+          html += `
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4 pb-2 border-b border-sky-500/30">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3 h-3 rounded-full bg-sky-400"></span>
+                  <h3 class="text-xl sm:text-2xl font-extrabold text-white">Two Day Trip (2 Day 1 Night)</h3>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 text-xs font-bold">${list2D.length} Destinasi</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                ${list2D.map(renderTripCard).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        container.innerHTML = html;
+        document.getElementById('resultSummary').textContent = `Menampilkan ${count} dari ${TRIPS.length} paket trip Desember 2026`;
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function renderMeetingPoints() {
+        const grid = document.getElementById('mpGrid');
+        grid.innerHTML = MEETING_POINTS.map(mp => `
+          <button type="button" data-mp="${mp.name}"
+                  class="mp-pick-btn text-left glass-card rounded-xl p-4 hover:border-sky-500/50 transition-all flex items-center justify-between gap-3 group cursor-pointer">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="p-2 rounded-lg bg-sky-500/15 text-sky-400 shrink-0 group-hover:bg-sky-500 group-hover:text-white transition-colors">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-white truncate">${mp.name}</p>
+                <p class="text-xs text-slate-400 truncate">${mp.area}</p>
+              </div>
+            </div>
+            <span class="text-[11px] font-semibold text-sky-400 opacity-80 group-hover:opacity-100 shrink-0">Pilih →</span>
+          </button>
+        `).join('');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function renderBookingHistory() {
+        const list = document.getElementById('bookingHistoryList');
+        const badge = document.getElementById('bookingCountBadge');
+        badge.textContent = String(state.bookings.length);
+
+        if (state.bookings.length === 0) {
+          list.innerHTML = `<p class="italic text-slate-500">Belum ada pendaftaran di sesi ini. Pilih tujuan di formulir untuk mendaftar.</p>`;
+          return;
+        }
+
+        list.innerHTML = state.bookings.slice(0, 5).map(b => `
+          <div class="rounded-xl bg-night-950/90 border border-slate-800 p-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="font-bold text-white truncate">${b.tripName} (${b.duration}) • ${b.dateLabel}</p>
+              <p class="text-[11px] text-slate-400 truncate">${b.name} (${b.pax} pax) • ${b.meetingPoint}</p>
+            </div>
+            <span class="text-xs font-bold text-sky-400 shrink-0">${formatShortK(b.total)}</span>
+          </div>
+        `).join('');
+      }
+
+      function updateFilterButtons() {
+        document.querySelectorAll('.dur-btn').forEach(btn => {
+          const active = btn.dataset.dur === state.duration;
+          btn.className = `dur-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+            active ? 'bg-sky-500 text-white shadow-md shadow-sky-500/25' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'
+          }`;
+        });
+      }
+
+      async function copyTextSafe(txt, okMsg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(txt);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = txt;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          showToast(okMsg);
+        } catch (err) {
+          showToast('Gagal menyalin otomatis.');
+        }
+      }
+
+      // Event Listeners
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => document.getElementById('mobileMenu').classList.add('hidden'));
+      });
+
+      document.getElementById('navBookBtn').addEventListener('click', () => {
+        document.getElementById('pendaftaran').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.getElementById('copyRekBtn').addEventListener('click', () => {
+        copyTextSafe('7485340068', 'No. Rekening BCA 7485340068 (Rahmat Hidayat) disalin!');
+      });
+
+      document.querySelectorAll('.dur-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.duration = btn.dataset.dur;
+          updateFilterButtons();
+          renderTrips();
+        });
+      });
+
+      document.getElementById('tripSort').addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        renderTrips();
+      });
+
+      document.getElementById('tripsContainer').addEventListener('click', (e) => {
+        const dateBtn = e.target.closest('.date-chip');
+        if (dateBtn) {
+          state.selectedDates[dateBtn.dataset.tripId] = Number(dateBtn.dataset.date);
+          renderTrips();
+          return;
+        }
+        const bookBtn = e.target.closest('.book-form-btn');
+        if (bookBtn) {
+          const id = bookBtn.dataset.bookTrip;
+          selectTripForBooking(id, state.selectedDates[id], true);
+        }
+      });
+
+      document.getElementById('formTripList').addEventListener('click', (e) => {
+        const item = e.target.closest('.pick-trip-item');
+        if (!item) return;
+        selectTripForBooking(item.dataset.pickTrip, state.selectedDates[item.dataset.pickTrip], false);
+      });
+
+      document.getElementById('mpGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('.mp-pick-btn');
+        if (!btn) return;
+        formMeetingPoint.value = btn.dataset.mp;
+        document.getElementById('pendaftaran').scrollIntoView({ behavior: 'smooth' });
+        showToast(`Meeting point "${btn.dataset.mp}" dipilih.`);
+      });
+
+      // Bukti Transaksi file upload preview
+      const formProof = document.getElementById('formProof');
+      const proofPreviewBox = document.getElementById('proofPreviewBox');
+      const proofPreviewImg = document.getElementById('proofPreviewImg');
+      const proofFileName = document.getElementById('proofFileName');
+
+      formProof.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) {
+          state.proofFileName = '';
+          proofPreviewBox.classList.add('hidden');
+          return;
+        }
+        state.proofFileName = file.name;
+        proofFileName.textContent = `File: ${file.name}`;
+        proofPreviewBox.classList.remove('hidden');
+        if (file.type && file.type.startsWith('image/')) {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            proofPreviewImg.src = ev.target.result;
+            proofPreviewImg.classList.remove('hidden');
+          };
+          reader.readAsDataURL(file);
+        } else {
+          proofPreviewImg.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('clearProofBtn').addEventListener('click', () => {
+        formProof.value = '';
+        state.proofFileName = '';
+        proofPreviewBox.classList.add('hidden');
+        proofPreviewImg.src = '';
+      });
+
+      formPax.addEventListener('input', updatePriceSummary);
+      document.getElementById('paxMinus').addEventListener('click', () => {
+        const v = Math.max(1, parseInt(formPax.value || '1', 10) - 1);
+        formPax.value = String(v);
+        updatePriceSummary();
+      });
+      document.getElementById('paxPlus').addEventListener('click', () => {
+        const v = Math.min(30, parseInt(formPax.value || '1', 10) + 1);
+        formPax.value = String(v);
+        updatePriceSummary();
+      });
+
+      function buildBookingSummaryText(b) {
+        return [
+          'Halo Admin Pandu Trip, saya ingin konfirmasi pendaftaran Open Trip:',
+          `ID Booking: ${b.id}`,
+          `Destinasi: ${b.tripName} (${b.via})`,
+          `Paket: ${b.durationLabel}`,
+          `Tanggal: ${b.dateLabel}`,
+          `Peserta: ${b.pax} pax`,
+          `Meeting Point: ${b.meetingPoint}`,
+          `Nama: ${b.name}`,
+          `No. WA: ${b.wa}`,
+          b.email ? `Email: ${b.email}` : null,
+          `Rekening Tujuan: ${BANK_INFO}`,
+          b.proof ? `Bukti Transaksi: ${b.proof}` : 'Bukti Transaksi: (akan dilampirkan di chat)',
+          b.note ? `Catatan: ${b.note}` : null,
+          `Estimasi Total: ${formatRupiah(b.total)}`
+        ].filter(Boolean).join('\n');
+      }
+
+      document.getElementById('formSendWaBtn').addEventListener('click', () => {
+        const trip = TRIPS.find(t => t.id === state.selectedTripId) || TRIPS[0];
+        const pax = Math.max(1, parseInt(formPax.value || '1', 10));
+        const draft = {
+          id: 'DRAFT-WA',
+          tripName: trip.name,
+          via: trip.via,
+          durationLabel: trip.durationLabel,
+          dateLabel: formatIndoDate(formDate.value),
+          pax,
+          meetingPoint: formMeetingPoint.value,
+          name: document.getElementById('formName').value.trim() || '(Belum diisi)',
+          wa: document.getElementById('formWa').value.trim() || '(Belum diisi)',
+          email: document.getElementById('formEmail').value.trim(),
+          proof: state.proofFileName,
+          note: document.getElementById('formNote').value.trim(),
+          total: trip.price * pax
+        };
+        window.open(buildWaUrl(buildBookingSummaryText(draft)), '_blank', 'noopener,noreferrer');
+      });
+
+      let latestSummaryText = '';
+      document.getElementById('bookingForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const trip = TRIPS.find(t => t.id === state.selectedTripId) || TRIPS[0];
+        const pax = Math.max(1, parseInt(formPax.value || '1', 10));
+        const dateLabel = formatIndoDate(formDate.value);
+        const booking = {
+          id: 'PT-' + Date.now().toString().slice(-6),
+          tripId: trip.id,
+          tripName: trip.name,
+          via: trip.via,
+          duration: trip.duration,
+          durationLabel: trip.durationLabel,
+          dateLabel,
+          pax,
+          meetingPoint: formMeetingPoint.value,
+          name: document.getElementById('formName').value.trim(),
+          wa: document.getElementById('formWa').value.trim(),
+          email: document.getElementById('formEmail').value.trim(),
+          proof: state.proofFileName,
+          note: document.getElementById('formNote').value.trim(),
+          total: trip.price * pax
+        };
+
+        state.bookings.unshift(booking);
+        try {
+          localStorage.setItem('pandu_trip_bookings_v1', JSON.stringify(state.bookings.slice(0, 20)));
+        } catch (err) {}
+        renderBookingHistory();
+
+        latestSummaryText = buildBookingSummaryText(booking);
+        document.getElementById('modalBookingId').textContent = `Kode Booking: ${booking.id}`;
+        document.getElementById('modalDetails').innerHTML = `
+          <div class="flex justify-between gap-2"><span class="text-slate-400">Destinasi</span><span class="font-bold text-white text-right">${booking.tripName} (${booking.durationLabel})</span></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-400">Tanggal</span><span class="font-semibold text-white">${booking.dateLabel}</span></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-400">Meeting Point</span><span class="font-semibold text-white text-right">${booking.meetingPoint}</span></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-400">Peserta</span><span class="font-semibold text-white">${booking.name} (${booking.pax} pax)</span></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-400">Bukti Transfer</span><span class="font-semibold text-emerald-400 text-right">${booking.proof || 'Lampirkan di WA'}</span></div>
+          <div class="flex justify-between gap-2 pt-2 border-t border-slate-800"><span class="text-slate-400">Estimasi Total</span><span class="font-extrabold text-sky-400">${formatRupiah(booking.total)}</span></div>
+        `;
+        document.getElementById('modalWaLink').href = buildWaUrl(latestSummaryText);
+        document.getElementById('confirmModal').classList.remove('hidden');
+      });
+
+      document.getElementById('closeModalBtn').addEventListener('click', () => {
+        document.getElementById('confirmModal').classList.add('hidden');
+      });
+
+      document.getElementById('copyBookingBtn').addEventListener('click', () => {
+        copyTextSafe(latestSummaryText, 'Ringkasan pendaftaran berhasil disalin!');
+      });
+
+      initFormOptions();
+      renderTrips();
+      renderMeetingPoints();
+      renderBookingHistory();
+      if (window.lucide) lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
+```
